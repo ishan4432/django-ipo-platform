@@ -1,0 +1,14 @@
+ORM + serialization (500 iterations each)
+  IPO list, naive (per-row aggregates)      41 queries   p50   33.11 ms   p95   41.47 ms
+  IPO list, optimized (annotate)             1 queries   p50   17.37 ms   p95   22.76 ms
+  Subscription list, naive (lazy FKs)      101 queries   p50   54.76 ms   p95   64.10 ms
+  Subscription list, optimized               1 queries   p50    6.07 ms   p95    8.23 ms
+  -> IPO list: P95 45% lower, queries 41 -> 1
+  -> Subscription list: P95 87% lower, queries 101 -> 1
+
+HTTP endpoints (end to end)
+  /api/ipos/                                 4 queries   p50   37.45 ms   p95   45.87 ms
+  /api/ipos/?status=OPEN                     4 queries   p50   24.02 ms   p95   30.06 ms
+  /api/ipos/52/subscription-status/          4 queries   p50    4.25 ms   p95    5.17 ms
+  /api/subscriptions/                        3 queries   p50    9.69 ms   p95   13.72 ms
+  /api/subscriptions/?ipo=52                 4 queries   p50   10.61 ms   p95   14.02 ms
